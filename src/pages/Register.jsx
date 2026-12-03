@@ -8,6 +8,7 @@ export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -26,22 +27,37 @@ export default function Register() {
 
   return (
     <main className='container'>
-      <h1>Create account</h1>
-      <form className='form' onSubmit={handleSubmit}>
-        <label>Name
-          <input value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label>Email
-          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label>Password (at least 8 characters)
-          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Creating...' : 'Register'}</button>
-        <p>Already have an account? <Link to='/login'>Login</Link></p>
-      </form>
+      <div className='form-wrap'>
+        <h1>Create account</h1>
+        <p className='muted'>Join CampusConnect to RSVP to campus events</p>
+        <form className='form' onSubmit={handleSubmit}>
+          <label>Name
+            <input value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <label>Email
+            <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label>Password (at least 8 characters)
+            <div className='password-field'>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type='button'
+                className='password-toggle'
+                onClick={() => setShowPassword((prev) => !prev)}
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
+          </label>
+          {error && <p role='alert' className='error'>{error}</p>}
+          <button type='submit' disabled={saving}>{saving ? 'Creating...' : 'Register'}</button>
+          <p className='muted'>Already have an account? <Link to='/login'>Login</Link></p>
+        </form>
+      </div>
     </main>
   );
 }
-

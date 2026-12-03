@@ -58,7 +58,24 @@ export default function Home() {
   );
 
   if (loading) {
-    return <main className='container'><p>Loading events...</p></main>;
+    return (
+      <main className='container'>
+        <div className='page-header'>
+          <h1>CampusConnect</h1>
+          <p className='muted'>Discover and RSVP to campus events</p>
+        </div>
+        <section className='grid' aria-label='Loading events'>
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <div key={n} className='skeleton-card'>
+              <div className='skeleton-line short' />
+              <div className='skeleton-line title' />
+              <div className='skeleton-line medium' />
+              <div className='skeleton-line btn' />
+            </div>
+          ))}
+        </section>
+      </main>
+    );
   }
   if (error) {
     return (
@@ -70,8 +87,10 @@ export default function Home() {
 
   return (
     <main className='container'>
-      <h1>CampusConnect</h1>
-      <p className='muted'>Discover and RSVP to campus events</p>
+      <div className='page-header'>
+        <h1>CampusConnect</h1>
+        <p className='muted'>Discover and RSVP to campus events</p>
+      </div>
 
       <section className='stats'>
         <StatCard label='Total events' value={events.length} />
@@ -87,7 +106,7 @@ export default function Home() {
           onChange={(e) => setSearch(e.target.value)}
           aria-label='Search events'
         />
-        <div>
+        <div className='chip-group'>
           {categories.map((c) => (
             <button
               key={c}
@@ -101,7 +120,9 @@ export default function Home() {
       </section>
 
       {filtered.length === 0 ? (
-        <p>No events found.</p>
+        <div className='empty-state'>
+          <p>No events found.</p>
+        </div>
       ) : (
         <section className='grid'>
           {filtered.map((e) => (

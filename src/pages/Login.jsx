@@ -7,6 +7,7 @@ export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -25,19 +26,34 @@ export default function Login() {
 
   return (
     <main className='container'>
-      <h1>Login</h1>
-      <form className='form' onSubmit={handleSubmit}>
-        <label>Email
-          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label>Password
-          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Logging in...' : 'Login'}</button>
-        <p>New here? <Link to='/register'>Create an account</Link></p>
-      </form>
+      <div className='form-wrap'>
+        <h1>Login</h1>
+        <p className='muted'>Sign in to RSVP and manage your events</p>
+        <form className='form' onSubmit={handleSubmit}>
+          <label>Email
+            <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label>Password
+            <div className='password-field'>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type='button'
+                className='password-toggle'
+                onClick={() => setShowPassword((prev) => !prev)}
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
+          </label>
+          {error && <p role='alert' className='error'>{error}</p>}
+          <button type='submit' disabled={saving}>{saving ? 'Logging in...' : 'Login'}</button>
+          <p className='muted'>New here? <Link to='/register'>Create an account</Link></p>
+        </form>
+      </div>
     </main>
   );
 }
-

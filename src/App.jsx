@@ -1,6 +1,5 @@
-import Predict from './pages/Predict';
 import { lazy, Suspense } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, NavLink, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './AuthContext';
@@ -10,6 +9,9 @@ const EventDetails = lazy(() => import('./pages/EventDetails'));
 const CreateEvent = lazy(() => import('./pages/CreateEvent'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
+const Predict = lazy(() => import('./pages/Predict'));
+
+const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
 
 export default function App() {
   const { user, logout } = useAuth();
@@ -17,24 +19,34 @@ export default function App() {
   return (
     <>
       <nav className='nav'>
-        <Link to='/'>Home</Link>
-        <Link to='/predict'>Placement Predictor</Link>
-
-        {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
+        <Link to='/' className='nav-brand'>
+          <span className='nav-brand-dot' aria-hidden='true' />
+          CampusConnect
+        </Link>
+        <NavLink to='/' end className={navClass}>Home</NavLink>
+        <NavLink to='/predict' className={navClass}>Placement Predictor</NavLink>
+        {user && user.role === 'admin' && (
+          <NavLink to='/create' className={navClass}>Create Event</NavLink>
+        )}
         <span className='spacer' />
         {user ? (
           <>
-            <span>Hi, {user.name} ({user.role})</span>
+            <span className='nav-user'>
+              Hi, {user.name}
+              <span className={`role-badge ${user.role}`}>
+                {user.role === 'admin' ? 'Admin' : 'Student'}
+              </span>
+            </span>
             <button className='link-button' onClick={logout}>Logout</button>
           </>
         ) : (
           <>
-            <Link to='/login'>Login</Link>
-            <Link to='/register'>Register</Link>
+            <NavLink to='/login' className={navClass}>Login</NavLink>
+            <NavLink to='/register' className={navClass}>Register</NavLink>
           </>
         )}
       </nav>
-      <Suspense fallback={<main className='container'><p>Loading page...</p></main>}>
+      <Suspense fallback={<main className='container'><p className='muted'>Loading page...</p></main>}>
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/events/:id' element={<EventDetails />} />

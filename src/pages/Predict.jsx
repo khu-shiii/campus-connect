@@ -1,11 +1,8 @@
 import { useState } from 'react';
 
-
 const ML_URL = import.meta.env.VITE_ML_URL || 'http://localhost:8000';
 
-
 const emptyForm = { cgpa: '8.2', internships: '2', projects: '4', coding_score: '75' };
-
 
 // FastAPI sends validation errors as { detail: [ { loc: ['body', 'cgpa'], msg: '...' } ] }
 function readError(data) {
@@ -17,7 +14,6 @@ function readError(data) {
   return data.detail || 'Something went wrong';
 }
 
-
 export default function Predict() {
   const [form, setForm] = useState(emptyForm);
   const [result, setResult] = useState(null);
@@ -25,11 +21,9 @@ export default function Predict() {
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
 
-
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
-
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -68,18 +62,19 @@ export default function Predict() {
     }
   }
 
-
   const percent = result ? Math.round(result.placed_probability * 100) : 0;
-
 
   return (
     <main className='container'>
-      <h1>Placement Predictor</h1>
-      <p className='muted'>
+      <div className='page-header'>
+        <h1>Placement Predictor</h1>
+        <p className='muted'>Estimate placement probability from academic and project metrics</p>
+      </div>
+
+      <p className='notice-box'>
         Demo only. The model is trained on made-up data. Never use a model like this
         to make real decisions about people.
       </p>
-
 
       <form className='form' onSubmit={handleSubmit}>
         <label>CGPA (0 to 10)
@@ -120,7 +115,6 @@ export default function Predict() {
         </button>
       </form>
 
-
       {loading && slow && (
         <p className='muted'>
           Waking up the server (free hosting sleeps when idle). This can take up to a minute...
@@ -129,10 +123,12 @@ export default function Predict() {
 
       {error && <p role='alert' className='error'>{error}</p>}
 
-
       {result && (
         <article className='card result'>
-          <h2>{percent}% chance: {result.label}</h2>
+          <div className='result-header'>
+            <h2>{percent}% chance: {result.label}</h2>
+            <span className='model-badge'>Model {result.model_version}</span>
+          </div>
           <div className='bar'>
             <div className='bar-fill' style={{ width: `${percent}%` }} />
           </div>

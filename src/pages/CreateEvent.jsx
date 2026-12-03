@@ -33,30 +33,33 @@ export default function CreateEvent() {
 
   return (
     <main className='container'>
-      <h1>Create Event</h1>
-      <form className='form' onSubmit={handleSubmit}>
-        <label>Title
-          <input name='title' value={form.title} onChange={handleChange} />
-        </label>
-        <label>Club
-          <input name='club' value={form.club} onChange={handleChange} />
-        </label>
-        <label>Category
-          <select name='category' value={form.category} onChange={handleChange}>
-            <option>Tech</option>
-            <option>Cultural</option>
-            <option>Sports</option>
-          </select>
-        </label>
-        <label>Date
-          <input type='date' name='date' value={form.date} onChange={handleChange} />
-        </label>
-        <label>Seats
-          <input type='number' name='seats' value={form.seats} onChange={handleChange} />
-                  </label>
-        {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Saving...' : 'Create event'}</button>
-      </form>
+      <div className='form-wrap'>
+        <h1>Create Event</h1>
+        <p className='muted'>Publish a new campus event</p>
+        <form className='form' onSubmit={handleSubmit}>
+          <label>Title
+            <input name='title' value={form.title} onChange={handleChange} />
+          </label>
+          <label>Club
+            <input name='club' value={form.club} onChange={handleChange} />
+          </label>
+          <label>Category
+            <select name='category' value={form.category} onChange={handleChange}>
+              <option>Tech</option>
+              <option>Cultural</option>
+              <option>Sports</option>
+            </select>
+          </label>
+          <label>Date
+            <input type='date' name='date' value={form.date} onChange={handleChange} />
+          </label>
+          <label>Seats
+            <input type='number' name='seats' value={form.seats} onChange={handleChange} />
+          </label>
+          {error && <p role='alert' className='error'>{error}</p>}
+          <button type='submit' disabled={saving}>{saving ? 'Saving...' : 'Create event'}</button>
+        </form>
+      </div>
     </main>
   );
 }
