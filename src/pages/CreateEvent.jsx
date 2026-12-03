@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Plus, AlertCircle } from 'lucide-react';
 import { createEvent } from '../api';
+import EventCard from '../components/EventCard';
 
 const emptyForm = { title: '', club: '', category: 'Tech', date: '', seats: '' };
 
@@ -31,34 +33,92 @@ export default function CreateEvent() {
     }
   }
 
+  const previewEvent = {
+    id: 'preview',
+    title: form.title.trim() || 'Untitled Campus Event',
+    club: form.club.trim() || 'Student Club',
+    category: form.category || 'Tech',
+    date: form.date || '2026-12-30',
+    seats: Number(form.seats) > 0 ? Number(form.seats) : 50,
+    registered: 0,
+  };
+
   return (
-    <main className='container'>
-      <div className='form-wrap'>
+    <main className='container fade-in'>
+      <div className='predict-header'>
         <h1>Create Event</h1>
-        <p className='muted'>Publish a new campus event</p>
-        <form className='form' onSubmit={handleSubmit}>
-          <label>Title
-            <input name='title' value={form.title} onChange={handleChange} />
+        <p className='muted'>Publish a new event and preview how it appears on the dashboard</p>
+      </div>
+
+      <div className='create-layout'>
+        <form className='form-card' onSubmit={handleSubmit}>
+          <label className='field-label'>Title
+            <input
+              className='input-control'
+              name='title'
+              placeholder='e.g. Winter Hackathon 2026'
+              value={form.title}
+              onChange={handleChange}
+            />
           </label>
-          <label>Club
-            <input name='club' value={form.club} onChange={handleChange} />
+          <label className='field-label'>Club
+            <input
+              className='input-control'
+              name='club'
+              placeholder='e.g. Coding Club'
+              value={form.club}
+              onChange={handleChange}
+            />
           </label>
-          <label>Category
-            <select name='category' value={form.category} onChange={handleChange}>
+          <label className='field-label'>Category
+            <select
+              className='input-control'
+              name='category'
+              value={form.category}
+              onChange={handleChange}
+            >
               <option>Tech</option>
               <option>Cultural</option>
               <option>Sports</option>
             </select>
           </label>
-          <label>Date
-            <input type='date' name='date' value={form.date} onChange={handleChange} />
+          <label className='field-label'>Date
+            <input
+              className='input-control'
+              type='date'
+              name='date'
+              value={form.date}
+              onChange={handleChange}
+            />
           </label>
-          <label>Seats
-            <input type='number' name='seats' value={form.seats} onChange={handleChange} />
+          <label className='field-label'>Seats
+            <input
+              className='input-control'
+              type='number'
+              name='seats'
+              placeholder='50'
+              value={form.seats}
+              onChange={handleChange}
+            />
           </label>
-          {error && <p role='alert' className='error'>{error}</p>}
-          <button type='submit' disabled={saving}>{saving ? 'Saving...' : 'Create event'}</button>
+
+          {error && (
+            <div role='alert' className='error-banner'>
+              <AlertCircle size={16} />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <button type='submit' className='btn btn-primary btn-full' disabled={saving}>
+            <Plus size={16} />
+            {saving ? 'Saving...' : 'Create event'}
+          </button>
         </form>
+
+        <div>
+          <p className='muted' style={{ marginBottom: 10, fontWeight: 600 }}>Live Card Preview</p>
+          <EventCard event={previewEvent} isRegistered={false} onToggle={() => {}} />
+        </div>
       </div>
     </main>
   );
